@@ -1,0 +1,25 @@
+name: Verify public Mac download
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-download.yml']
+
+permissions: {}
+
+jobs:
+  mac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download the app via the public website with no account
+        env:
+          SITE: https://pyriqid.github.io/close-enough-racing
+          SHA256: 'f6accddd0f4fb8b49909c615e1ecf9a429681e4c6a47c3a090acb16320fa5dd0'
+        run: |
+          curl -fsSL --retry 2 "$SITE/?v=beta2-play2" -o index.html
+          url="$SITE/downloads/${SHA256:0:12}/Close-Enough-Mac.zip"
+          grep -Fq "href=\"$url\"" index.html
+          curl --fail --show-error --silent --location --max-time 120 --retry 1 --write-out 'Mac HTTP %{http_code} bytes %{size_download} first_byte_s %{time_starttransfer} total_s %{time_total}\n' "$url" -o mac.zip
+          echo "$SHA256  mac.zip" | sha256sum --check -
+          unzip -tq mac.zip
