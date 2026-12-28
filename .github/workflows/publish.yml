@@ -21,12 +21,17 @@ jobs:
       - name: Retrieve and verify the compiled web player
         env:
           URL: https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.2/Close-Enough-Web.zip
-          SHA256: '8b9e3ba1840a9ee47614224ab9561126989557f861742ddd6eadf038d6224add'
+          SHA256: '8430cae93d8958bc720fff016a13e93cb9fa6520e8d6025c6d550b8d82791432'
         run: |
           curl --fail --location --retry 3 --silent --show-error "$URL" -o web.zip
           echo "$SHA256  web.zip" | sha256sum --check -
           unzip -q web.zip -d site
           test -s site/index.html
+          test -s site/player.js
+          test -s site/site.js
+          test -s site/style.css
+          test -s site/art/enough.svg
+          test -s site/Credits.txt
           test -s site/auth-callback.html
           test -s site/Build/Player.loader.js
           test -s site/Build/Player.wasm.unityweb
