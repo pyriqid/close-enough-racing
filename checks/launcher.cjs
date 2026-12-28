@@ -10,7 +10,11 @@ const other = html.match(/id="mac-alternate" href="([^"]+)"/)[1];
 assert.equal(new URL(mac).origin, 'https://pyriqid.github.io');
 assert.equal(new URL(other).origin, 'https://github.com');
 assert.ok([mac,other].every(url=>url.endsWith('/Close-Enough-Mac.zip')));
-assert.ok(html.includes('260 m') && html.includes('Risk It'));
+const guide = html.match(/<dialog id="instructions"[\s\S]*?<\/dialog>/)[0].replace(/<[^>]*>/g, '');
+assert.match(guide, /two checkpoints.*automatically.*8 seconds/i);
+assert.match(guide, /Hold Space or Boost/i);
+assert.match(guide, /Three pickups fill the nitro bar.*9 seconds.*release/i);
+assert.doesNotMatch(html, /Risk It|260 m|<kbd>U<\/kbd>|Puzzles are optional|Gates 6–10/i);
 const byId = {};
 for (const [,id] of html.matchAll(/ id="([^"]+)"/g)) {
   assert(!byId[id]);

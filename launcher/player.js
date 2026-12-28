@@ -21,9 +21,9 @@
       : Math.min(display, 1, 1600 / width);
     const config = {
       fullscreenElementID: 'player',
-      dataUrl: prefix + '.data.unityweb?v=cycles1',
-      frameworkUrl: prefix + '.framework.js.unityweb?v=cycles1',
-      codeUrl: prefix + '.wasm.unityweb?v=cycles1',
+      dataUrl: prefix + '.data.unityweb?v=flow1',
+      frameworkUrl: prefix + '.framework.js.unityweb?v=flow1',
+      codeUrl: prefix + '.wasm.unityweb?v=flow1',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: 'Close Enough',
       productName: 'Close Enough',
@@ -46,7 +46,7 @@
       const loader = document.createElement('script');
       loader.onload = resolve;
       loader.onerror = () => reject(new Error(startError));
-      loader.src = prefix + '.loader.js?v=cycles1';
+      loader.src = prefix + '.loader.js?v=flow1';
       document.head.append(loader);
     });
     try {

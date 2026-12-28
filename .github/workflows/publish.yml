@@ -25,8 +25,8 @@ jobs:
           persist-credentials: false
       - name: Retrieve and verify the compiled web player
         env:
-          URL: https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.2/Close-Enough-Web.zip
-          SHA256: '8430cae93d8958bc720fff016a13e93cb9fa6520e8d6025c6d550b8d82791432'
+          URL: https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.3/Close-Enough-Web.zip
+          SHA256: 'ac0d414528a64eff4d194311a029162217997ec41896ab59a2df9d5679b263a9'
         run: |
           curl --fail --location --retry 3 --silent --show-error "$URL" -o web.zip
           echo "$SHA256  web.zip" | sha256sum --check -
@@ -46,8 +46,8 @@ jobs:
           test -s site/StreamingAssets/CloseEnough/Intro.mp4
       - name: Verify the public Mac ZIP without credentials and stage a same-origin download
         env:
-          URL: https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.2/Close-Enough-Mac.zip
-          SHA256: 'f6accddd0f4fb8b49909c615e1ecf9a429681e4c6a47c3a090acb16320fa5dd0'
+          URL: https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.3/Close-Enough-Mac.zip
+          SHA256: '19fccc04e0f1d0852a84f2c7e39ae6f6c079d466f0480c08e155b36b953ebeed'
         run: |
           dest="site/downloads/${SHA256:0:12}"
           mkdir -p "$dest"

@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fff3d8">
   <title>Close Enough — Escape from Cookie Mountain</title>
-  <meta name="description" content="Race down Cookie Mountain in a candy car. Outrun an avalanche and choose whether to risk a puzzle at each checkpoint. Play in your browser or download the Mac beta.">
+  <meta name="description" content="Race down Cookie Mountain in a candy car. Drift to charge nitro and solve two checkpoint puzzles per section. Play in your browser or download the Mac beta.">
   <link rel="icon" href="art/icon.png">
   <link rel="preload" href="art/Display.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=play2">
-  <script defer src="site.js?v=play2"></script>
-  <script defer src="player.js?v=play2"></script>
+  <link rel="stylesheet" href="style.css?v=flow1">
+  <script defer src="site.js?v=flow1"></script>
+  <script defer src="player.js?v=flow1"></script>
 </head>
 <body>
   <main id="launch">
@@ -20,7 +20,7 @@
         <img src="art/enough.svg" alt="Enough" width="328" height="74">
         <span class="subtitle">Escape from Cookie Mountain</span>
       </h1>
-      <p class="pitch">Outrun a cookie avalanche in a candy car. Risk a puzzle boost or stick with your build.</p>
+      <p class="pitch">Outrun a cookie avalanche in a candy car. Solve puzzles to upgrade your ride.</p>
       <div class="actions">
         <button type="button" class="play" id="play" aria-describedby="guest">
           <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="3" d="M5 3L21 12L5 21Z"/></svg>
@@ -36,7 +36,7 @@
             </select>
           </label>
         </div>
-        <a id="mac-download" href="https://pyriqid.github.io/close-enough-racing/downloads/f6accddd0f4f/Close-Enough-Mac.zip" download="Close-Enough-Mac.zip" aria-describedby="requirements mac-status">
+        <a id="mac-download" href="https://pyriqid.github.io/close-enough-racing/downloads/19fccc04e0f1/Close-Enough-Mac.zip" download="Close-Enough-Mac.zip" aria-describedby="requirements mac-status">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span id="mac-title">Download for Mac</span>
         </a>
@@ -44,7 +44,7 @@
       <div class="mac-info">
         <p id="mac-status" role="status" aria-live="polite"></p>
         <p id="requirements">Apple silicon · macOS 12+ · 394 MiB<br>This beta has no Developer ID signature.<br>If macOS blocks it, play in your browser.</p>
-        <a id="mac-alternate" href="https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.2/Close-Enough-Mac.zip" target="_blank" rel="noopener">Download from GitHub instead</a>
+        <a id="mac-alternate" href="https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.3/Close-Enough-Mac.zip" target="_blank" rel="noopener">Download from GitHub instead</a>
       </div>
       <nav aria-label="Game information">
         <button id="guide" type="button" aria-haspopup="dialog">How to play</button>
@@ -68,13 +68,13 @@
       <dl>
         <div><dt>Steer</dt><dd><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd></dd></div>
         <div><dt>Drift in a turn</dt><dd>Tap <kbd>↓</kbd> or <kbd>S</kbd></dd></div>
-        <div><dt>Use nitro</dt><dd><kbd>Space</kbd></dd></div>
+        <div><dt>Use nitro</dt><dd>Hold <kbd>Space</kbd> or <strong>Boost</strong></dd></div>
       </dl>
-      <p>Keep steering to drift and charge nitro. Straighten, countersteer or fire nitro to exit.</p>
-      <p>Collect nitro for speed and bandages for repairs.</p>
+      <p>Three pickups fill the nitro bar for at least <strong>9 seconds</strong> of boost. Hold to use it and release to save the rest.</p>
+      <p>Clean drifts refill the bar too. Straighten, countersteer or boost to exit a drift. Collect bandages for repairs.</p>
     </section>
     <section id="checkpoints" aria-label="Checkpoints" hidden>
-      <p><strong>Puzzles are optional.</strong> In the last 260 m before a gate, press <kbd>U</kbd> or tap the gold <strong>Play</strong> or <strong>Risk It</strong> button. The puzzle opens at the gate. You have <strong>8 seconds</strong> to answer.</p>
+      <p>Each full section has <strong>two checkpoints</strong>. Drive through a gate and the race slows down automatically. You have <strong>8 seconds</strong> to solve the puzzle.</p>
       <figure class="wheel-match">
         <figcaption>Which wheel is the same size as the target?</figcaption>
         <svg viewBox="0 0 324 112" role="img" aria-label="A target wheel and three choices. The first is smaller, the middle matches and the last is larger.">
@@ -97,8 +97,7 @@
           <text x="200" y="104" text-anchor="middle" fill="var(--blue)">✓ Match</text>
         </svg>
       </figure>
-      <p><strong>Drive through</strong> without choosing to keep your part. Choose again at each gate. If you start at a visited checkpoint, the next gate is your first puzzle.</p>
-      <p>On Cookie Mountain, <strong>Gates 1–5</strong> can improve or lower a part for this race. <strong>Gates 6–10</strong> also offer abilities like a shield.</p>
+      <p>Good answers can upgrade a part or earn an ability for this race. A miss leaves your parts unchanged. Your permanent collection stays safe.</p>
       <p>Earn two random permanent parts <strong>every 5 full races</strong> in Tier 1, or the last part you need. Complete the car to start Tier 2 at zero. Tiers 2–5 repeat every <strong>10, 15, 25 and 35 races</strong>.</p>
     </section>
   </dialog>

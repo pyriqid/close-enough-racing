@@ -1,7 +1,7 @@
 # Close Enough
 ## Escape from Cookie Mountain
 
-**[Play in your browser](https://pyriqid.github.io/close-enough-racing/?v=beta2-play2)** · **[Download for Mac](https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.2/Close-Enough-Mac.zip)** · [Beta 2 downloads and checksums](https://github.com/pyriqid/close-enough-racing/releases/tag/v0.1.0-beta.2)
+**[Play in your browser](https://pyriqid.github.io/close-enough-racing/?v=beta3-flow1)** · **[Download for Mac](https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.3/Close-Enough-Mac.zip)** · [Beta 3 downloads and checksums](https://github.com/pyriqid/close-enough-racing/releases/tag/v0.1.0-beta.3)
 
 Outrun a cookie avalanche, drift through forks and build a candy car one race at a time. **Solo play needs no account.** Open **Friends** to invite up to four other drivers.
 
@@ -14,15 +14,15 @@ Hover over the garage door and press **Esc** or click **Escape**. The car accele
 | Steer | ← and → or A and D |
 | Drift and build nitro | Tap ↓ or S while steering. Straighten out, countersteer or use nitro to exit. |
 | Brake on a straight | S |
-| Use nitro | Space |
-| Risk a checkpoint puzzle | Within 260 m of each gate, press U or tap the gold **Play** or **Risk It** button. Drive through without opting in to keep your current part. |
+| Use nitro | Hold Space or Boost to drain the bar. Release to save fuel. Three pickups fill it for nine seconds before bonuses. |
+| Solve checkpoint puzzles | Two arches per full section. Each automatically opens an eight-second puzzle. |
 | Pause or mute | P to pause, M for sound |
 
 ### Build your car
 
-Start each race with the strongest parts you own. A puzzle can improve or lower a part for the rest of that race. Your permanent collection stays safe. Open **Progress → Permanent Parts** to see which parts you still need.
+Start each race with the strongest parts you own. The first puzzle can improve a part. The second grants an ability and can improve a different part. A lower score keeps your better part. Your permanent collection stays safe. Open **Progress → Permanent Parts** to see which parts you still need.
 
-A full stage from the starting line counts even if you skip every puzzle. Each reward gives you two different missing parts, or the last one you need. Collect all five to start the next tier at zero. For example, without purchases, Tier 1 awards parts on races 5, 10 and 15. Your first Tier 2 pair arrives on race 25.
+A full stage counts from the starting line to the finish, regardless of puzzle score. Each reward gives you two different missing parts, or the last one you need. Collect all five to start the next tier at zero. For example, without purchases, Tier 1 awards parts on races 5, 10 and 15. Your first Tier 2 pair arrives on race 25.
 
 | Tier | Full races per reward | Candy per permanent part |
 | --- | ---: | ---: |
