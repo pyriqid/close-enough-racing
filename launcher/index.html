@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff3d8">
+  <title>Close Enough — Escape from Cookie Mountain</title>
+  <meta name="description" content="Race down Cookie Mountain in a candy car. Outrun an avalanche and choose whether to risk a puzzle at each checkpoint. Play in your browser or download the Mac beta.">
+  <link rel="icon" href="art/icon.png">
+  <link rel="preload" href="art/Display.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=play2">
+  <script defer src="site.js?v=play2"></script>
+  <script defer src="player.js?v=play2"></script>
+</head>
+<body>
+  <main id="launch">
+    <div class="menu">
+      <h1 aria-label="Close Enough — Escape from Cookie Mountain">
+        <span class="close">Close</span>
+        <img src="art/enough.svg" alt="Enough" width="328" height="74">
+        <span class="subtitle">Escape from Cookie Mountain</span>
+      </h1>
+      <p class="pitch">Outrun a cookie avalanche in a candy car. Risk a puzzle boost or stick with your build.</p>
+      <div class="actions">
+        <button type="button" class="play" id="play" aria-describedby="guest">
+          <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="3" d="M5 3L21 12L5 21Z"/></svg>
+          Play in browser
+        </button>
+        <div class="play-options">
+          <small id="guest">No account needed</small>
+          <label>Graphics
+            <select id="graphics" aria-label="Browser graphics">
+              <option value="balanced">Balanced</option>
+              <option value="fast">Performance</option>
+              <option value="sharp">High</option>
+            </select>
+          </label>
+        </div>
+        <a id="mac-download" href="https://pyriqid.github.io/close-enough-racing/downloads/f6accddd0f4f/Close-Enough-Mac.zip" download="Close-Enough-Mac.zip" aria-describedby="requirements mac-status">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v13m-6-6 6 6 6-6M3 16v5h18v-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="mac-title">Download for Mac</span>
+        </a>
+      </div>
+      <div class="mac-info">
+        <p id="mac-status" role="status" aria-live="polite"></p>
+        <p id="requirements">Apple silicon · macOS 12+ · 394 MiB<br>This beta has no Developer ID signature.<br>If macOS blocks it, play in your browser.</p>
+        <a id="mac-alternate" href="https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.2/Close-Enough-Mac.zip" target="_blank" rel="noopener">Download from GitHub instead</a>
+      </div>
+      <nav aria-label="Game information">
+        <button id="guide" type="button" aria-haspopup="dialog">How to play</button>
+        <a href="Credits.txt">Credits</a>
+      </nav>
+      <noscript>Enable JavaScript to play in your browser.</noscript>
+    </div>
+    <div class="track"><img src="art/finish.webp" fetchpriority="high" alt="Strawberry and Mint Chip racing nose to nose over the chocolate finish line." width="1254" height="1254"></div>
+  </main>
+
+  <dialog id="instructions" aria-labelledby="guide-title">
+    <form method="dialog"><button aria-label="Close instructions" autofocus>×</button></form>
+    <h2 id="guide-title">How to play</h2>
+    <div class="guide-pages" role="group" aria-label="Guide pages">
+      <button type="button" aria-controls="driving" aria-pressed="true">Driving</button>
+      <button type="button" aria-controls="checkpoints" aria-pressed="false">Checkpoints</button>
+    </div>
+    <section id="driving" aria-label="Driving">
+      <p>Hover over the garage door, then click the <strong>ESCAPE</strong> sign or press <kbd>Esc</kbd>. On a touchscreen, tap the door.</p>
+      <p>Your car accelerates automatically. Steer onto either road at a fork.</p>
+      <dl>
+        <div><dt>Steer</dt><dd><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd></dd></div>
+        <div><dt>Drift in a turn</dt><dd>Tap <kbd>↓</kbd> or <kbd>S</kbd></dd></div>
+        <div><dt>Use nitro</dt><dd><kbd>Space</kbd></dd></div>
+      </dl>
+      <p>Keep steering to drift and charge nitro. Straighten, countersteer or fire nitro to exit.</p>
+      <p>Collect nitro for speed and bandages for repairs.</p>
+    </section>
+    <section id="checkpoints" aria-label="Checkpoints" hidden>
+      <p><strong>Puzzles are optional.</strong> In the last 260 m before a gate, press <kbd>U</kbd> or tap the gold <strong>Play</strong> or <strong>Risk It</strong> button. The puzzle opens at the gate. You have <strong>8 seconds</strong> to answer.</p>
+      <figure class="wheel-match">
+        <figcaption>Which wheel is the same size as the target?</figcaption>
+        <svg viewBox="0 0 324 112" role="img" aria-label="A target wheel and three choices. The first is smaller, the middle matches and the last is larger.">
+          <defs>
+            <g id="guide-wheel" fill="var(--ink)">
+              <circle r="26"/>
+              <circle r="18" fill="var(--pink)"/>
+              <path d="M0-16V16M-14-8L14 8M-14 8L14-8" stroke="var(--cream)" stroke-width="5"/>
+              <circle r="7"/>
+              <circle r="3" fill="var(--cream)"/>
+            </g>
+          </defs>
+          <path d="M84 6v99" stroke="#d5b286" stroke-width="2" stroke-dasharray="4 4"/>
+          <use href="#guide-wheel" transform="translate(40 46)"/>
+          <use href="#guide-wheel" transform="translate(124 46) scale(.68)"/>
+          <use href="#guide-wheel" transform="translate(200 46)"/>
+          <use href="#guide-wheel" transform="translate(280 46) scale(1.36)"/>
+          <circle cx="200" cy="46" r="33" fill="none" stroke="var(--blue)" stroke-width="3"/>
+          <text x="40" y="104" text-anchor="middle" fill="var(--ink)">Target</text>
+          <text x="200" y="104" text-anchor="middle" fill="var(--blue)">✓ Match</text>
+        </svg>
+      </figure>
+      <p><strong>Drive through</strong> without choosing to keep your part. Choose again at each gate. If you start at a visited checkpoint, the next gate is your first puzzle.</p>
+      <p>On Cookie Mountain, <strong>Gates 1–5</strong> can improve or lower a part for this race. <strong>Gates 6–10</strong> also offer abilities like a shield.</p>
+      <p>Earn two random permanent parts <strong>every 5 full races</strong> in Tier 1, or the last part you need. Complete the car to start Tier 2 at zero. Tiers 2–5 repeat every <strong>10, 15, 25 and 35 races</strong>.</p>
+    </section>
+  </dialog>
+
+  <section id="player" aria-label="Close Enough game" hidden>
+    <header>
+      <button type="button" id="back">← Return</button>
+      <button type="button" id="fullscreen">Fullscreen</button>
+    </header>
+    <div class="stage">
+      <canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Close Enough game"></canvas>
+      <div id="loading">
+        <img src="art/icon.png" alt="" width="108" height="108">
+        <h2 id="load-title" role="status">Loading Cookie Mountain</h2>
+        <progress id="progress" max="1" value="0" aria-label="Game loading"></progress>
+        <span id="percent">0%</span>
+        <p id="first-load">About 200 MB to start · 357 MB with all islands.<br>Keep this tab open while the game loads.</p>
+        <p id="error" role="alert" hidden></p>
+        <button type="button" class="play" id="retry" hidden>Retry</button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,7 +1,7 @@
 # Close Enough
 ## Escape from Cookie Mountain
 
-**[Play in your browser](https://pyriqid.github.io/close-enough-racing/?v=beta2-cycles1)** · **[Download for Mac](https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.2/Close-Enough-Mac.zip)** · [Beta 2 downloads and checksums](https://github.com/pyriqid/close-enough-racing/releases/tag/v0.1.0-beta.2)
+**[Play in your browser](https://pyriqid.github.io/close-enough-racing/?v=beta2-play2)** · **[Download for Mac](https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.2/Close-Enough-Mac.zip)** · [Beta 2 downloads and checksums](https://github.com/pyriqid/close-enough-racing/releases/tag/v0.1.0-beta.2)
 
 Outrun a cookie avalanche, drift through forks and build a candy car one race at a time. **Solo play needs no account.** Open **Friends** to invite up to four other drivers.
 
@@ -15,7 +15,7 @@ Hover over the garage door and press **Esc** or click **Escape**. The car accele
 | Drift and build nitro | Tap ↓ or S while steering. Straighten out, countersteer or use nitro to exit. |
 | Brake on a straight | S |
 | Use nitro | Space |
-| Risk a checkpoint puzzle | Press U or tap the prompt before the gate. Drive through without opting in to keep your current part. |
+| Risk a checkpoint puzzle | Within 260 m of each gate, press U or tap the gold **Play** or **Risk It** button. Drive through without opting in to keep your current part. |
 | Pause or mute | P to pause, M for sound |
 
 ### Build your car
@@ -36,12 +36,12 @@ Higher scores earn more Candy. After earning your first part in a tier, each ful
 
 In **Cars → Candy Shop**, select a part and choose **Upgrades** for performance or **Part Skins** for color. Individual skins cost 450–875 Candy. Whole-car skins cost 1,800–3,300. Buying all five matching part skins unlocks that full style.
 
-Use **Progress** or **World Map** to revisit places you have reached. Mid-stage starts and practice runs do not advance the race counter. Progress, Candy and decorations are saved locally. Use the same browser profile or Mac app to keep playing.
+Use **Progress** or **World Map** to revisit places you have reached. Starting at a checkpoint counts that gate as passed. Look for the next one. Mid-stage starts and practice runs do not advance the race counter. Progress, Candy and decorations are saved locally. Use the same browser profile or Mac app to keep playing.
 
 ### Browser and Mac
 
-- **Browser** — Use a desktop browser with WebGL 2 and a keyboard. Allow about 200 MB for startup and 357 MB for the complete game. If you already have the game open, reload the tab for this update.
-- **Mac** — Requires Apple silicon and macOS 12 or newer. Quit the older game, unzip **Close-Enough-Mac.zip** and drag **CloseEnough.app** into Applications. This beta has an ad hoc signature and Apple has not notarized it. If macOS blocks it, use the browser version.
+- **Browser** — Use a desktop browser with WebGL 2 and a keyboard. Allow about 200 MB for startup and 357 MB for the complete game. Reload for the latest update. Choose **Performance** under Graphics before playing to reduce rendering work, or **High** for sharper graphics.
+- **Mac** — Requires Apple silicon and macOS 12 or newer. Check your browser’s downloads after clicking. If the transfer never starts, try **Download from GitHub instead**. Quit the older game, unzip **Close-Enough-Mac.zip** and drag **CloseEnough.app** into Applications. This beta has an ad hoc signature and Apple has not notarized it. If macOS blocks it, use the browser version.
 - **Friends** — Choose **Google** or **Create Account**. A username lets you sign in immediately. Passwords must have at least eight characters and can include numbers and symbols. New email accounts require verification.
 
 [Credits](https://pyriqid.github.io/close-enough-racing/Credits.txt)

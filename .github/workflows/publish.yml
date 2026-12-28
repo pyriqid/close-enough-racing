@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/publish.yml'
+      - 'launcher/**'
+      - 'checks/launcher.cjs'
 
 permissions:
   contents: read
@@ -18,6 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Retrieve and verify the compiled web player
         env:
           URL: https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.2/Close-Enough-Web.zip
@@ -39,6 +44,23 @@ jobs:
           test -s site/Build/Player.framework.js.unityweb
           test -s site/StreamingAssets/CloseEnough/SugarRun/landscape.sgs
           test -s site/StreamingAssets/CloseEnough/Intro.mp4
+      - name: Verify the public Mac ZIP without credentials and stage a same-origin download
+        env:
+          URL: https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.2/Close-Enough-Mac.zip
+          SHA256: 'f6accddd0f4fb8b49909c615e1ecf9a429681e4c6a47c3a090acb16320fa5dd0'
+        run: |
+          dest="site/downloads/${SHA256:0:12}"
+          mkdir -p "$dest"
+          curl --fail --location --retry 3 --silent --show-error "$URL" -o "$dest/Close-Enough-Mac.zip"
+          echo "$SHA256  $dest/Close-Enough-Mac.zip" | sha256sum --check -
+          unzip -tq "$dest/Close-Enough-Mac.zip"
+          grep -Fq "/downloads/${SHA256:0:12}/Close-Enough-Mac.zip" launcher/index.html
+          grep -Fq "$URL" launcher/index.html
+      - name: Check the launcher before publishing
+        run: |
+          cp launcher/{index.html,site.js,player.js,style.css} site/
+          node checks/launcher.cjs site
+          test "$(du -sb site | cut -f1)" -lt 1000000000
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
