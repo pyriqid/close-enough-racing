@@ -17,9 +17,37 @@ jobs:
           SITE: https://pyriqid.github.io/close-enough-racing
           SHA256: 'f6accddd0f4fb8b49909c615e1ecf9a429681e4c6a47c3a090acb16320fa5dd0'
         run: |
-          curl -fsSL --retry 2 "$SITE/?v=beta2-play2" -o index.html
-          url="$SITE/downloads/${SHA256:0:12}/Close-Enough-Mac.zip"
-          grep -Fq "href=\"$url\"" index.html
-          curl --fail --show-error --silent --location --max-time 120 --retry 1 --write-out 'Mac HTTP %{http_code} bytes %{size_download} first_byte_s %{time_starttransfer} total_s %{time_total}\n' "$url" -o mac.zip
+          npm install --ignore-scripts --no-fund --no-audit --no-save playwright-core@1.58.2
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright-core';
+          import assert from 'node:assert/strict';
+          const browser = await chromium.launch({ channel: 'chrome' });
+          try {
+            const page = await browser.newPage({ acceptDownloads: true });
+            const { SITE, SHA256 } = process.env;
+            await page.goto(SITE + '/', { waitUntil: 'domcontentloaded' });
+            const button = page.locator('#mac-download');
+            const file = 'Close-Enough-Mac.zip';
+            const expected = SITE + '/downloads/' + SHA256.slice(0, 12) + '/' + file;
+            assert.equal(await button.getAttribute('href'), expected);
+            const fallback = page.locator('#mac-alternate');
+            assert.ok(await fallback.isVisible());
+            assert.equal(await fallback.getAttribute('href'),
+              'https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.2/' + file);
+            const [download] = await Promise.all([
+              page.waitForEvent('download', {timeout: 90000}),
+              button.click()
+            ]);
+            assert.equal(download.url(), expected);
+            assert.equal(download.suggestedFilename(), file);
+            const status = page.locator('#mac-status');
+            assert.ok(await status.isVisible());
+            assert.ok((await status.innerText()).includes(file));
+            await download.saveAs('mac.zip');
+            console.log('Signed-out Chrome click, feedback, fallback link and full download passed.');
+          } finally {
+            await browser.close();
+          }
+          JS
           echo "$SHA256  mac.zip" | sha256sum --check -
           unzip -tq mac.zip
