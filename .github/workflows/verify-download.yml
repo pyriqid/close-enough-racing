@@ -1,4 +1,4 @@
-name: Verify public Mac download
+name: Verify Crumbdown cover and downloads
 on:
   workflow_dispatch:
   workflow_run:
@@ -9,7 +9,7 @@ on:
 permissions: {}
 
 jobs:
-  mac:
+  public:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -18,9 +18,10 @@ jobs:
         run: |
           curl -fsSL --retry 3 'https://pyriqid.github.io/close-enough-racing/Build/Browser.wasm.unityweb?v=d3dd7179d6ca' -o player.gz
           echo '31e9bcc99d99c66dd64b5f0be1cd0ead84bd7670677ced997fb3ab33a76d14ba  player.gz' | sha256sum --check -
-      - name: Download the app via the public website with no account
+      - name: Test cover, policies and both downloads in signed-out Chrome
         env:
           SITE: https://pyriqid.github.io/close-enough-racing
+          WINDOWS: '54fbfc8fa284b32ee65f8366076038df595fb32a258f4881cfa560bbb4403093'
           SHA256: 'aeea0c0c3cdeb2e2ad7c80510c45b5c7aa65a88aa3269e8b168e60dcc7cb7e38'
         run: |
           npm install --ignore-scripts --no-fund --no-audit --no-save playwright-core@1.58.2
@@ -31,10 +32,31 @@ jobs:
           try {
             const page = await browser.newPage({ acceptDownloads: true });
             const { SITE, SHA256 } = process.env;
-            await page.goto(SITE + '/?v=strawberry', { waitUntil: 'domcontentloaded' });
+            await page.goto(SITE + '/?v=grid', { waitUntil: 'domcontentloaded' });
             assert.equal(await page.locator('#play').getAttribute('href'), 'race.html?v=d3dd7179d6ca');
             await page.locator('.hero').evaluate(img => img.decode());
             await page.locator('h1 img').evaluate(img => img.decode());
+            for (const [width,height] of [[320,600],[390,844],[768,1024],[1024,768],[1280,720],[1600,900]]) {
+              await page.setViewportSize({width,height});
+              const checks=await page.evaluate(()=>{
+                const controls=[...document.querySelectorAll('main .button')];
+                const visible=controls.every(el=>{
+                  const r=el.getBoundingClientRect();
+                  return r.left>=0 && r.right<=innerWidth+1 && r.height>=44 && el.scrollWidth<=el.clientWidth+1;
+                });
+                return [visible,document.documentElement.scrollWidth<=innerWidth,controls.length,document.querySelector('main').innerText];
+              });
+              assert.deepEqual(checks.slice(0,3),[true,true,3],JSON.stringify([width,checks]));
+              assert.doesNotMatch(checks[3],/cookie mountain|avalanche|solve checkpoint|play with a keyboard/i);
+            }
+            await page.getByRole('button',{name:'Share game'}).click();
+            assert.equal(await page.locator('#fallback').inputValue(), SITE+'/?v=grid');
+            await page.keyboard.press('Escape');
+            for (const [path, expected] of [['legal.html','Pyramid'],['privacy.html','Privacy Policy'],['terms.html','Terms & Rights'],['Credits.txt','Created by Pyramid']]) {
+              const resp=await page.request.get(SITE+'/'+path);
+              assert.ok(resp.ok());
+              assert.ok((await resp.text()).replaceAll('&amp;','&').includes(expected));
+            }
             await page.locator('[data-open="guide"]').click();
             assert.ok(await page.locator('#guide').isVisible());
             await page.keyboard.press('Escape');
@@ -57,10 +79,20 @@ jobs:
             assert.ok(await status.isVisible());
             assert.ok((await status.innerText()).includes(file));
             await download.saveAs('mac.zip');
-            console.log('Signed-out Chrome click, feedback, fallback link and full download passed.');
+            await page.keyboard.press('Escape');
+            await page.getByRole('button',{name:'Download for Windows'}).click();
+            assert.ok(await page.locator('#windows').isVisible());
+            const win = page.locator('#win-download');
+            assert.equal(await win.getAttribute('href'),'https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.4/Crumbdown-Windows.zip');
+            const [winDownload]=await Promise.all([page.waitForEvent('download',{timeout:150000}),win.click()]);
+            assert.equal(winDownload.suggestedFilename(),'Crumbdown-Windows.zip');
+            await winDownload.saveAs('win.zip');
+            console.log('Signed-out Chrome, cover checks, policies and both full downloads passed.');
           } finally {
             await browser.close();
           }
           JS
           echo "$SHA256  mac.zip" | sha256sum --check -
           unzip -tq mac.zip
+          echo "$WINDOWS  win.zip" | sha256sum --check -
+          unzip -tq win.zip

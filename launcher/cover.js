@@ -13,7 +13,7 @@ for (const button of document.querySelectorAll("[data-open]")) {
   button.addEventListener("click",()=>panel.showModal());
 }
 const share=document.getElementById("share"), field=document.getElementById("fallback"), feedback=document.getElementById("copied");
-field.value="https://pyriqid.github.io/close-enough-racing/?v=strawberry";
+field.value="https://pyriqid.github.io/close-enough-racing/?v=grid";
 const showShare=() => {
   feedback.textContent="";
   share.showModal();
@@ -30,11 +30,14 @@ document.getElementById("copy-field").addEventListener("click",async()=>{
   try { await navigator.clipboard.writeText(field.value);feedback.textContent="Link copied."; }
   catch { field.focus();field.select();feedback.textContent="Select Copy to save the link."; }
 });
-for (const id of ["mac-download","mac-alternate"]) {
-  document.getElementById(id)?.addEventListener("click", () => {
-    const note = document.getElementById("mac-status");
-    if (!note) return;
+for (const [key,os] of [["mac","Mac"],["win","Windows"]]) {
+  const note = document.getElementById(key+"-status");
+  const link = document.getElementById(key+"-download");
+  const confirm = () => {
     note.hidden = false;
-    note.textContent = "Check your downloads for Crumbdown-Mac.zip. If it doesn’t start, try the other link.";
-  });
+    note.textContent = "Check your downloads for Crumbdown-"+os+".zip.";
+  };
+  link.addEventListener("click",confirm);
+  if (key==="mac") document.getElementById("mac-alternate").addEventListener("click",confirm);
+  link.closest("dialog").addEventListener("close",()=>{note.hidden=true;});
 }

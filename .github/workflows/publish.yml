@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/publish.yml'
       - 'launcher/**'
+      - 'info/**'
 
 permissions:
   contents: read
@@ -31,6 +32,17 @@ jobs:
           echo "$SHA256  web.zip" | sha256sum --check -
           unzip -q web.zip -d site
           cp launcher/{index.html,cover.css,cover.js} site/
+          cp info/{Credits.txt,legal.html,legal.css,privacy.html,terms.html} site/
+          grep -Fq 'Created by Pyramid' site/Credits.txt
+          grep -Fq 'Car Tire Skid' site/Credits.txt
+          grep -Fq 'pyramidclawd@gmail.com' site/privacy.html
+          grep -Fq 'pyramidclawd@gmail.com' site/terms.html
+          grep -Fq 'Download for Windows' site/index.html
+          grep -Fq 'Download for Mac' site/index.html
+          grep -Fq 'href="legal.html"' site/index.html
+          grep -Fq 'href="terms.html"' site/index.html
+          grep -Fq 'href="privacy.html"' site/index.html
+          if grep -qE '345|id="crest"|class="tagline"|class="story"' site/index.html; then exit 1; fi
           cp launcher/garage/{Crumbdown-Garage.html,garage-trim.css} site/garage/
           test -s site/TemplateData/crumbdown.svg
           grep -Fq 'garage-trim.css' site/garage/Crumbdown-Garage.html
@@ -69,6 +81,15 @@ jobs:
           grep -Fq "$URL" site/index.html
           (cd "$dest" && sha256sum --check Crumbdown-Mac.zip.sha256)
           test "$(du -sb site | cut -f1)" -lt 1000000000
+      - name: Verify the Windows release file and checksum before linking
+        run: |
+          win='https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.4/Crumbdown-Windows.zip'
+          grep -Fq "href=\"$win\"" site/index.html
+          curl -fsSL --retry 3 "$win.sha256" -o Crumbdown-Windows.zip.sha256
+          grep -Fq '54fbfc8fa284b32ee65f8366076038df595fb32a258f4881cfa560bbb4403093  Crumbdown-Windows.zip' Crumbdown-Windows.zip.sha256
+          curl -fsSL --retry 3 "$win" -o Crumbdown-Windows.zip
+          echo '54fbfc8fa284b32ee65f8366076038df595fb32a258f4881cfa560bbb4403093  Crumbdown-Windows.zip' | sha256sum --check -
+          unzip -tq Crumbdown-Windows.zip
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

@@ -4,48 +4,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Crumbdown — Escape from Cookie Mountain</title>
+<title>Crumbdown</title>
 <meta name="theme-color" content="#23101d">
 <meta name="description" content="Drift around candy islands, solve puzzles and fit parts mid-race. Can your candy car outrun the cookie avalanche? Play the free desktop demo.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Crumbdown — Escape from Cookie Mountain">
+<meta property="og:title" content="Crumbdown">
 <meta property="og:description" content="Pick a candy car and outrun the avalanche in this free desktop racing demo.">
 <meta property="og:url" content="https://pyriqid.github.io/close-enough-racing/">
 <meta property="og:image" content="https://pyriqid.github.io/close-enough-racing/art/strawberry-sky.jpg">
 <meta property="og:image:width" content="1672">
 <meta property="og:image:height" content="941">
 <meta name="twitter:image" content="https://pyriqid.github.io/close-enough-racing/art/strawberry-sky.jpg">
-<meta name="twitter:title" content="Crumbdown — Escape from Cookie Mountain">
-<meta name="twitter:description" content="Pick a candy car and outrun the cookie avalanche. Play on desktop or download for Mac.">
+<meta name="twitter:title" content="Crumbdown">
+<meta name="twitter:description" content="Pick a candy car and outrun the cookie avalanche. Play on desktop or download for Mac and Windows.">
 <meta property="og:image:alt" content="A pink Strawberry roadster boosts ahead of an avalanche of chocolate chip cookies.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="art/icon.png">
-<link rel="preload" href="art/Display.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="art/strawberry-sky.jpg" as="image">
-<link rel="stylesheet" href="cover.css?v=strawberry">
-<script src="cover.js?v=strawberry" defer></script>
+<link rel="stylesheet" href="cover.css?v=grid">
+<script src="cover.js?v=grid" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
  <defs>
-  <symbol id="wing" viewBox="0 0 54 36">
-   <path d="M52 10 1 2l6 6 43 6m-1 3L10 11l7 6 30 4m-1 3-25-3 8 5 17 2m0 3-11-1 9 4" fill="none" stroke="url(#metal)" stroke-width="1.7" stroke-linejoin="round"/>
-  </symbol>
-  <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff5cc"/><stop offset=".37" stop-color="#ffdf9e"/><stop offset=".6" stop-color="#c28c52"/><stop offset="1" stop-color="#ffe5a4"/></linearGradient>
-  <linearGradient id="fruit" x2=".8" y2="1"><stop stop-color="#ff9d9e"/><stop offset=".45" stop-color="#e92957"/><stop offset="1" stop-color="#8b1045"/></linearGradient>
-  <symbol id="crest" viewBox="0 0 144 60">
-   <use href="#wing" x="0" y="10" width="54" height="36"/><use href="#wing" x="0" y="10" width="54" height="36" transform="translate(144 0) scale(-1 1)"/>
-   <path fill="#341525" stroke="url(#metal)" stroke-width="2" d="M72 4Q80 11 97 11L94 32Q91 46 72 57 53 46 50 32L47 11Q63 11 72 4Z"/>
-   <path fill="url(#fruit)" stroke="url(#metal)" stroke-width="1.65" d="M72 47C67 46 53 32 57 23Q61 16 72 21 83 16 87 23C91 32 77 46 72 47Z"/>
-   <path fill="url(#metal)" d="M72 23Q68 26 62 24L68 21 61 15 70 18 72 10 75 18 84 15 77 21 82 24Q77 26 72 23Z"/>
-   <g fill="#ffe7aa"><ellipse cx="64" cy="29" rx="1.1" ry="1.8"/><ellipse cx="72" cy="30" rx="1.1" ry="1.8"/><ellipse cx="80" cy="29" rx="1.1" ry="1.8"/><ellipse cx="68" cy="36" rx="1.1" ry="1.8"/><ellipse cx="76" cy="36" rx="1.1" ry="1.8"/></g>
-  </symbol>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 9 7-9 7M2 12h15"/></symbol>
   <symbol id="dl" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
   <symbol id="share-mark" viewBox="0 0 24 24"><path d="M12 14V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></symbol>
   <symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.2"/><path d="M2 10q10-3 20 0M2 11q9 1 9 11m2 0q0-10 9-11"/></symbol>
   <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-3-10-2v14c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2v14"/></symbol>
-  <symbol id="key-icon" viewBox="0 0 28 22"><rect x="1" y="3" width="26" height="16" rx="3"/><path d="M5 8h1m3 0h1m3 0h1m3 0h1m3 0h1M5 11h1m3 0h1m3 0h1m3 0h1m3 0h1M9 15h10"/></symbol>
  </defs>
 </svg>
 <main>
@@ -54,32 +39,28 @@
   <div class="veil"></div>
   <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <header><nav aria-label="Main">
-    <a href="garage/Crumbdown-Garage.html?v=strawberry"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheel"/></svg> Garage</a>
-    <span class="rule"></span><svg class="badge" viewBox="0 0 144 60" aria-hidden="true"><use href="#crest"/></svg><span class="rule"></span>
+    <a href="garage/Crumbdown-Garage.html?v=grid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheel"/></svg> Garage</a>
+    <span class="checks" aria-hidden="true"></span>
     <button data-open="guide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#book"/></svg> How to play</button>
   </nav></header>
   <div class="pitch">
    <h1><img width="328" height="130" src="TemplateData/crumbdown.svg" alt="Crumbdown"></h1>
-   <p class="tagline">Escape from Cookie Mountain</p>
-   <div class="jewel" aria-hidden="true"><i></i></div>
    <div class="ctas">
     <a id="play" class="button honey" href="race.html?v=d3dd7179d6ca"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 21 12 5 21Z" fill="currentColor" stroke-width="1"/></svg>Play free</a>
-    <button class="button vanilla" data-open="download"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#dl"/></svg>Download</button>
+    <button class="button vanilla" data-open="download" aria-label="Download for Mac"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#dl"/></svg><span><small>Download for</small> Mac</span></button>
+    <button class="button vanilla" data-open="windows" aria-label="Download for Windows"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#dl"/></svg><span><small>Download for</small> Windows</span></button>
    </div>
-   <p class="story">Outrun the cookie avalanche. Solve checkpoint puzzles to upgrade your car mid-race.</p>
-   <p id="phone-note">Play with a keyboard on your computer.</p>
   </div>
   <footer>
-   <span class="edition"><svg class="ic" viewBox="0 0 28 22"><use href="#key-icon"/></svg>Desktop <b>◆</b> Solo beta</span>
-   <div class="jewel" aria-hidden="true"><i></i></div>
-   <a href="Credits.txt">Credits</a>
+   <a class="edition" href="legal.html" aria-label="Credits by Pyramid">© 2026 Pyramid</a>
+   <div class="legal-links"><a href="legal.html">Credits</a><a href="privacy.html" aria-label="Privacy policy">Privacy</a><a href="terms.html" aria-label="Terms and rights">Terms</a></div>
    <button id="copy" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#share-mark"/></svg>Share game</button>
   </footer>
  </div>
 </main>
 <dialog id="share" aria-labelledby="share-title">
  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
- <svg class="badge" viewBox="0 0 144 60" aria-hidden="true"><use href="#crest"/></svg>
+ <span class="checks" aria-hidden="true"></span>
  <h2 id="share-title">Share Crumbdown</h2>
  <p>Send the link to a friend to play on a computer.</p>
  <input type="text" aria-label="Game link" id="fallback" readonly>
@@ -89,7 +70,8 @@
 <dialog id="guide" aria-labelledby="guide-title">
  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
  <h2 id="guide-title">How to play</h2>
- <p>Outrun the avalanche. Pick up nitro and solve the two checkpoint puzzles to upgrade your ride for this race.</p>
+ <p>Outrun the cookie avalanche in a candy car. Solve puzzles at two checkpoints to upgrade your car mid-race.</p>
+ <p>Play solo on a computer with a keyboard. Choose Drive in the garage to start. You can play as a guest.</p>
  <dl>
   <dt>Steer</dt><dd><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd></dd>
   <dt>Drift</dt><dd>Turn and tap <kbd>↓</kbd> or <kbd>S</kbd></dd>
@@ -100,19 +82,24 @@
 </dialog>
 <dialog id="download" aria-labelledby="download-title">
  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
- <h2 id="download-title">Play Crumbdown</h2>
- <p>Use a desktop browser and keyboard to race without installing the game.</p>
- <a class="button honey" href="race.html?v=d3dd7179d6ca">Play in browser</a>
- 
- <section><h3>Mac playtest</h3>
- <p>Apple silicon · macOS 12 or newer · 411 MB</p>
- <p>Apple hasn’t notarized this beta. If macOS blocks it, play in your browser.</p>
- <a id="mac-download" class="button vanilla" download href="downloads/aeea0c0c3cde/Crumbdown-Mac.zip">Download Mac ZIP</a>
+ <h2 id="download-title">Download for Mac</h2>
+ <p class="spec">Apple silicon · macOS 12+ · 411 MB</p>
+ <p>Unzip the download and move Crumbdown Rally to Applications. This beta hasn’t been notarized by Apple. If macOS blocks it, <a href="race.html?v=d3dd7179d6ca">play in your browser</a>.</p>
+ <a id="mac-download" class="button honey" download href="downloads/aeea0c0c3cde/Crumbdown-Mac.zip">Download Mac ZIP</a>
  <p id="mac-status" role="status" hidden></p>
  <a class="checksum" id="mac-alternate" href="https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.4/Crumbdown-Mac.zip">Download from GitHub instead</a>
- <a class="checksum" href="downloads/aeea0c0c3cde/Crumbdown-Mac.zip.sha256">SHA-256 checksum</a></section>
- 
- 
+ <a class="checksum" href="downloads/aeea0c0c3cde/Crumbdown-Mac.zip.sha256">SHA-256 checksum</a>
+</dialog>
+<dialog id="windows" aria-labelledby="windows-title">
+ <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+ <h2 id="windows-title">Download for Windows</h2>
+ <p class="spec">Windows x64 · Microsoft Edge · 345 MB</p>
+ <p>Choose <strong>Extract All</strong>, then open <strong>Crumbdown.exe</strong>. Keep the folder together. This portable edition runs the game files on your PC in a dedicated Edge window. Guest progress is separate from the website.</p>
+ <p>This beta is unsigned. If Windows blocks it, <a href="race.html?v=d3dd7179d6ca">play in your browser</a>.</p>
+ <a id="win-download" class="button honey" download href="https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.4/Crumbdown-Windows.zip">Download Windows ZIP</a>
+ <p id="win-status" role="status" hidden></p>
+ <a class="checksum" id="win-alternate" href="https://github.com/pyriqid/close-enough-racing/releases/tag/v0.1.0-beta.4" target="_blank" rel="noopener">View files on GitHub</a>
+ <a class="checksum" href="https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.4/Crumbdown-Windows.zip.sha256">SHA-256 checksum</a>
 </dialog>
 </body>
 </html>
