@@ -42,7 +42,7 @@ jobs:
           grep -Fq 'href="legal.html"' site/index.html
           grep -Fq 'href="terms.html"' site/index.html
           grep -Fq 'href="privacy.html"' site/index.html
-          if grep -qE '345|id="crest"|class="tagline"|class="story"' site/index.html; then exit 1; fi
+          if grep -qE 'WIN_SIZE|id="crest"|class="tagline"|class="story"' site/index.html; then exit 1; fi
           cp launcher/garage/{Crumbdown-Garage.html,garage-trim.css} site/garage/
           test -s site/TemplateData/crumbdown.svg
           grep -Fq 'garage-trim.css' site/garage/Crumbdown-Garage.html
