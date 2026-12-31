@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ab1c59">
+<title>Crumbdown · Sweet Sixteen Garage</title>
+<style>
+:root{color-scheme:light;--milk:#fff6e6;--vanilla:#ffebc7;--cocoa:#41172a;--jam:#b21b58;--pink:#ff678e;--honey:#ffcf37;--blue:#b4ecf5;--wide:1490px;--type:"Avenir Next Condensed","Arial Narrow","Roboto Condensed",Impact,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--cocoa);background:var(--milk);font:16px/1.35 -apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;padding:0;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid #256fe4;outline-offset:4px}
+button,figcaption,header,.meta,.badge,.eyebrow,.counter{-webkit-user-select:none;user-select:none}
+button,.head,.caption,.eyebrow,.counter{font-family:var(--type);font-weight:900}button.car{scroll-margin-top:90px}
+[hidden]{display:none!important}
+header{position:relative;overflow:hidden;color:var(--milk);background:linear-gradient(170deg,#c42865 5%,#a41350 74%,#901444)}
+header:after{content:"";position:absolute;inset:auto -1% -1px;height:clamp(16px,2.2vw,30px);background:repeating-conic-gradient(var(--milk) 0 25%,#4a1730 0 50%) 0 0 / clamp(16px,2.2vw,30px) clamp(16px,2.2vw,30px);transform:skewX(-6deg)}
+.head,.bar,.cars{width:min(94%,var(--wide));margin:auto}
+.head{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:clamp(26px,3.2vw,47px) .9% clamp(42px,5.6vw,78px)}
+.word{display:inline-block;transform:skew(-12deg) rotate(-3deg);font-weight:1000;letter-spacing:-.056em;font-size:clamp(2.7rem,6.4vw,6.7rem);line-height:.93;text-transform:uppercase;color:#ffda32;-webkit-text-stroke:.1em #561c11;paint-order:stroke fill;text-shadow:0 .045em 0 #f5980f,0 .099em 0 #55162a,-.02em .157em #fc3368;white-space:nowrap}
+h1{display:flex;align-items:center;gap:.7em;transform:skew(-7deg) rotate(-1deg);font:inherit;font-size:clamp(1.1rem,2.9vw,2.6rem);letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;margin:0}
+.badge{display:inline-block;font-size:.48em;line-height:1.25;letter-spacing:.07em;padding:.3em .56em;color:var(--cocoa);background:var(--honey);box-shadow:0 .17em 0 #691134;border-radius:.3em}
+nav{position:sticky;top:0;z-index:3;background:var(--milk);box-shadow:0 1px 0 #59243822}
+.bar{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:clamp(13px,1.75vw,24px) 0}
+.options,.views{display:flex;align-items:center;gap:4px}
+.options button,.views button{position:relative;font-size:clamp(.95rem,1.4vw,1.22rem);letter-spacing:.01em;line-height:1.15;min-height:40px;padding:.55em .94em;border-radius:.52em}
+.options button{display:flex;align-items:center;gap:.46em;text-transform:uppercase}
+.options button span{font-family:system-ui,sans-serif;font-size:.68em;font-weight:760;padding:2px 5px;border-radius:4px;background:#67152c13}
+.options [aria-pressed=true]{background:var(--cocoa);color:var(--milk)}
+.options [aria-pressed=true] span{background:#ffffff1c;color:var(--honey)}
+.views{padding:4px;border-radius:.72em;background:#f6e2c9;color:#6f3d42}
+.views button{font-size:clamp(.94rem,1.34vw,1.15rem);min-height:36px;padding:.48em 1em}
+.views [aria-pressed=true]{color:white;background:var(--jam);box-shadow:0 2px 0 #741039}
+.cars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,30px) clamp(12px,1.5vw,24px);padding-top:clamp(18px,2vw,30px);padding-bottom:54px}
+.car{min-width:0;display:block;overflow:hidden;border-radius:clamp(13px,1.5vw,24px);box-shadow:0 3px 0 #ead3ba,0 10px 19px #722d2709;background:#fffcf4;text-align:left;transition:transform .18s,box-shadow .18s}
+.shot{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--blue)}
+.shot img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .28s ease-out}
+.caption{display:flex;align-items:center;gap:.5em;font-size:clamp(1.1rem,1.68vw,1.64rem);line-height:1.15;min-height:2.38em;padding:.45em .62em;text-transform:uppercase;letter-spacing:-.018em}
+.number{display:inline-block;flex-shrink:0;min-width:1.75em;background:var(--jam);color:white;border-radius:.34em;padding:.15em .34em;font-size:.82em;transform:skew(-7deg);text-align:center;font-variant-numeric:tabular-nums}
+.car strong{font-weight:900;transform:skew(-5deg)}
+.car .caption:after{content:"";flex-shrink:0;display:block;width:.30em;height:.30em;margin-left:auto;border-right:.105em solid #b47669;border-top:.105em solid #b47669;transform:rotate(45deg)}
+.car:active{transform:scale(.985)}
+.lineups{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 22px;padding:18px 8px;background:var(--cocoa);color:var(--milk);font:900 1.06rem var(--type)}
+.lineups strong{text-transform:uppercase;color:var(--honey)}
+.lineups a{padding:7px 0;text-underline-offset:4px}
+.lineups a:hover{color:var(--honey)}
+@media(hover:hover){
+.car:hover{box-shadow:0 4px 0 var(--pink),0 10px 21px #7e24481b;transform:translateY(-3px)}
+.car:hover img{transform:scale(1.035)}
+.options button[aria-pressed=false]:hover,.views button[aria-pressed=false]:hover{background:#c81a550e;color:var(--jam)}
+}
+html.open,html.open body{overflow:hidden}
+dialog{color:var(--cocoa);background:#fff9ec;border:0;padding:0;width:min(95vw,1210px,calc((100dvh - 188px)*16/9));min-width:min(94vw,420px);max-width:96vw;max-height:96dvh;border-radius:22px;box-shadow:0 18px 96px #18092068}
+dialog::backdrop{background:#2a0b21d6;backdrop-filter:blur(7px)}
+.meta{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:12px}
+.meta .caption{font-size:clamp(1.28rem,2.7vw,2.1rem);padding:0;min-height:0;margin:0}
+.eyebrow,.counter{color:var(--jam);font-size:1rem;letter-spacing:.045em;text-transform:uppercase}
+.close,.step{display:grid;place-items:center;border-radius:50%;color:#fff;background:var(--cocoa);width:44px;height:44px;flex-shrink:0;position:relative}
+.close:before,.close:after{content:"";position:absolute;width:45%;height:3px;transform:rotate(45deg);border-radius:2px;background:currentColor}
+.close:after{transform:rotate(-45deg)}
+.slide{position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:var(--blue);touch-action:pan-y pinch-zoom}
+#large{display:block;min-width:0;width:100%;aspect-ratio:16/9;max-height:calc(95dvh - 166px);object-fit:contain;-webkit-user-drag:none;user-select:none}
+.step{position:absolute;top:50%;transform:translateY(-50%);background:#401529d9;box-shadow:0 3px 0 #260d2260}
+.prev{left:10px}.next{right:10px}
+.step:before{content:"";width:11px;height:11px;display:block;border:solid var(--milk);border-width:4px 4px 0 0;transform:translateX(-2px) rotate(45deg);border-radius:1px}
+.prev:before{transform:translateX(2px) rotate(-135deg)}
+.close:hover,.step:hover{background:var(--jam)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px 16px}
+.counter{min-width:85px;font-variant-numeric:tabular-nums;color:#764250}
+.full{color:var(--jam);font-weight:800;font-size:.92rem;text-underline-offset:4px}
+@media(max-width:1100px){.cars{grid-template-columns:repeat(3,minmax(0,1fr))}.car .caption{font-size:clamp(1.04rem,2.13vw,1.48rem)}}
+@media(max-width:790px){.cars{grid-template-columns:repeat(2,minmax(0,1fr))}.car .caption{font-size:clamp(.91rem,3.35vw,1.46rem)}.car .caption:after{display:none}.bar{gap:5px}.options button,.views button{padding:.48em .62em}.head{gap:.6em}.step{background:#401529ae}.options,.views{gap:2px}}
+@media(max-width:580px){
+.head{padding:24px 2% 36px;flex-direction:column;align-items:flex-start;gap:14px}.word{font-size:12.7vw}h1{font-size:1.2rem}
+.bar{padding:9px 0;justify-content:space-between}.options button{font-size:.85rem;padding:.4em .44em}.options button span{display:none}.views button{font-size:.88rem;padding:.45em .67em}.views{padding:3px}
+.cars{gap:13px 10px;padding-top:14px}.car .caption{padding:.56em .49em;gap:.36em;min-height:2.65em}.car .number{font-size:.86em}
+.meta,.controls{padding:10px 12px}.meta .caption{font-size:1.21rem}.close{height:37px;width:37px}.step{top:auto;bottom:-55px;height:40px;width:40px;transform:none;background:var(--cocoa)}.controls{justify-content:center;min-height:66px}.counter,.full{display:none}.controls .views button{min-height:36px}.slide{touch-action:pan-y pinch-zoom}
+}
+@media(max-width:355px){.options button{font-size:.76rem}.views button{font-size:.8rem;padding:.4em .5em}.word{font-size:12.5vw}.car .caption{font-size:.79rem}.meta .caption{font-size:1.08rem}}
+@media(max-height:480px) and (orientation:landscape){dialog{width:min(95vw,calc((100dvh - 8px)*16/9));min-width:0;border-radius:14px}.meta{position:absolute;z-index:1;inset:0 0 auto 0;padding:6px 8px;pointer-events:none}.close{pointer-events:auto;width:34px;height:34px}.meta .caption{font-size:1rem}.controls{position:absolute;bottom:0;left:0;right:0;padding:6px;min-height:0;justify-content:center}.controls .counter,.controls .full{display:none}.controls .views{padding:2px}.controls .views button{font-size:.83rem;min-height:28px;padding:3px 9px}#large{max-height:94dvh}.step{top:50%;bottom:auto;transform:translateY(-50%);width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,nav,dialog,.lineups{display:none!important}.cars{grid-template-columns:repeat(4,1fr);gap:10px}.car{break-inside:avoid;box-shadow:none}.car .caption{font-size:11pt}}
+
+.word{text-decoration:none}
+.backlinks{display:flex;justify-content:space-between;width:min(91%,var(--wide));
+  margin:-1.5rem auto 0;padding:0 0 clamp(2rem,3.4vw,3.8rem);font-weight:800}
+.backlinks a{padding:.55rem 0;text-decoration:none}.backlinks a:hover{text-decoration:underline}
+.backlinks a:last-child{color:#ffda32}
+@media(max-width:740px){
+  .bar{flex-direction:column;gap:5px;padding:8px 0}
+  button.car{scroll-margin-top:112px}
+  .options,.bar .views{display:grid;width:min(100%,26rem);grid-auto-flow:column;grid-auto-columns:1fr}
+  .options button{justify-content:center}
+  .views button{white-space:nowrap}
+  .controls .counter,.controls .full{display:none}
+  .controls{justify-content:center}
+}
+@media(max-width:580px) and (orientation:portrait){
+  .controls{padding-inline:55px}
+  .controls .views{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+  .controls .views button{padding:4px 0;font-size:clamp(.68rem,3.4vw,.92rem)}
+}
+</style>
+<link rel="stylesheet" href="garage-trim.css?v=strawberry">
+</head>
+<body>
+<header><div class="head"><a class="word" href="../index.html">Crumbdown</a><h1>The Garage <span class="badge">16 cars</span></h1></div><div class="backlinks"><a href="../index.html">← Home</a><a href="../race.html?v=d3dd7179d6ca">Play on desktop ▶</a></div></header>
+<nav aria-label="Garage controls"><div class="bar">
+  <div class="options" role="group" aria-label="Collection">
+    <button data-group="all" aria-pressed="true">All <span>16</span></button>
+    <button data-group="classic" aria-pressed="false">Classics <span>6</span></button>
+    <button data-group="chase" aria-pressed="false">Chase <span>10</span></button>
+  </div>
+  <div class="views" role="group" aria-label="Camera angle"><button data-angle="front" aria-pressed="true" title="Front three-quarter">¾ view</button><button data-angle="face" aria-pressed="false" title="Head-on">Front</button><button data-angle="side" aria-pressed="false" title="Side profile">Side</button><button data-angle="drive" aria-pressed="false" title="Driving view">Driving</button></div>
+</div></nav>
+<main class="cars" aria-label="Cars">
+  <button class="car" data-id="01" data-series="classic" aria-haspopup="dialog"><span class="shot"><img src="01-front.png" alt="" decoding="async"></span><span class="caption"><span class="number">01</span><strong>Strawberry</strong></span></button>
+  <button class="car" data-id="02" data-series="classic" aria-haspopup="dialog"><span class="shot"><img src="02-front.png" alt="" decoding="async"></span><span class="caption"><span class="number">02</span><strong>Mint Chip</strong></span></button>
+  <button class="car" data-id="03" data-series="classic" aria-haspopup="dialog"><span class="shot"><img src="03-front.png" alt="" decoding="async"></span><span class="caption"><span class="number">03</span><strong>Wafer</strong></span></button>
+  <button class="car" data-id="04" data-series="classic" aria-haspopup="dialog"><span class="shot"><img src="04-front.png" alt="" decoding="async"></span><span class="caption"><span class="number">04</span><strong>Black Forest</strong></span></button>
+  <button class="car" data-id="05" data-series="classic" aria-haspopup="dialog"><span class="shot"><img src="05-front.png" alt="" loading="lazy" decoding="async"></span><span class="caption"><span class="number">05</span><strong>Violet Flan</strong></span></button>
+  <button class="car" data-id="06" data-series="classic" aria-haspopup="dialog"><span class="shot"><img src="06-front.png" alt="" loading="lazy" decoding="async"></span><span class="caption"><span class="number">06</span><strong>Caramel Pop</strong></span></button>
+  <button class="car" data-id="07" data-series="chase" aria-haspopup="dialog"><span class="shot"><img src="07-front.png" alt="" loading="lazy" decoding="async"></span><span class="caption"><span class="number">07</span><strong>Pip Snap</strong></span></button>
+  <button class="car" data-id="08" data-series="chase" aria-haspopup="dialog"><span class="shot"><img src="08-front.png" alt="" loading="lazy" decoding="async"></span><span class="caption"><span class="number">08</span><strong>Toffee Vandal</strong></span></button>
+  <button class="car" data-id="09" data-series="chase" aria-haspopup="dialog"><span class="shot"><img src="09-front.png" alt="" loading="lazy" decoding="async"></span><span class="caption"><span class="number">09</span><strong>Glacé Halo</strong></span></button>
+  <button class="car" data-id="10" data-series="chase" aria-haspopup="dialog"><span class="shot"><img src="10-front.png" alt="" loading="lazy" decoding="async"></span><span class="caption"><span class="number">10</span><strong>Nougat Nomad</strong></span></button>
+  <button class="car" data-id="11" data-series="chase" aria-haspopup="dialog"><span class="shot"><img src="11-front.png" alt="" loading="lazy" decoding="async"></span><span class="caption"><span class="number">11</span><strong>Rhubarb Rocket</strong></span></button>
+  <button class="car" data-id="12" data-series="chase" aria-haspopup="dialog"><span class="shot"><img src="12-front.png" alt="" loading="lazy" decoding="async"></span><span class="caption"><span class="number">12</span><strong>Tea Break</strong></span></button>
+  <button class="car" data-id="13" data-series="chase" aria-haspopup="dialog"><span class="shot"><img src="13-front.png" alt="" loading="lazy" decoding="async"></span><span class="caption"><span class="number">13</span><strong>Sundae Driver</strong></span></button>
+  <button class="car" data-id="14" data-series="chase" aria-haspopup="dialog"><span class="shot"><img src="14-front.png" alt="" loading="lazy" decoding="async"></span><span class="caption"><span class="number">14</span><strong>Trifle Threat</strong></span></button>
+  <button class="car" data-id="15" data-series="chase" aria-haspopup="dialog"><span class="shot"><img src="15-front.png" alt="" loading="lazy" decoding="async"></span><span class="caption"><span class="number">15</span><strong>Churro Comet</strong></span></button>
+  <button class="car" data-id="16" data-series="chase" aria-haspopup="dialog"><span class="shot"><img src="16-front.png" alt="" loading="lazy" decoding="async"></span><span class="caption"><span class="number">16</span><strong>Brûlée Brute</strong></span></button>
+</main>
+<footer class="lineups" aria-label="Full lineups">
+  <strong>All 16 cars</strong><a href="Crumbdown-Lineup.png" target="_blank" rel="noopener" aria-label="Full lineup · Front three-quarter">¾ view ↗</a>
+<a href="Crumbdown-Faces.png" target="_blank" rel="noopener" aria-label="Full lineup · Head-on">Front ↗</a>
+<a href="Crumbdown-Sides.png" target="_blank" rel="noopener" aria-label="Full lineup · Side profile">Side ↗</a>
+<a href="Crumbdown-Driving.png" target="_blank" rel="noopener" aria-label="Full lineup · Driving view">Driving ↗</a></footer>
+<dialog aria-labelledby="title">
+  <div class="meta"><h2 id="title" class="caption" aria-live="polite"><span class="number"></span><span class="name"></span></h2><button class="close" aria-label="Close preview" title="Close (Esc)" autofocus></button></div>
+  <div class="slide">
+    <img id="large" alt="" draggable="false">
+    <button class="step prev" aria-label="Previous car" title="Previous car (←)"></button>
+    <button class="step next" aria-label="Next car" title="Next car (→)"></button>
+  </div>
+  <div class="controls"><span class="counter"></span><div class="views" role="group" aria-label="Camera angle"><button data-angle="front" aria-pressed="true" title="Front three-quarter">¾ view</button><button data-angle="face" aria-pressed="false" title="Head-on">Front</button><button data-angle="side" aria-pressed="false" title="Side profile">Side</button><button data-angle="drive" aria-pressed="false" title="Driving view">Driving</button></div><a class="full" href="01-front.png" target="_blank" rel="noopener">Full size ↗</a></div>
+</dialog>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const all = s => Array.from(document.querySelectorAll(s));
+const cars=all('.car'), dialog=$('dialog'), large=$('#large');
+const labels={"front": "Front three-quarter", "face": "Head-on", "side": "Side profile", "drive": "Driving view"}, views=Object.keys(labels);
+let angle='front', visible=cars, current=0, touch=null;
+const imagePath = car => car.dataset.id + '-' + angle + '.png';
+function press(group,attr,choice) {
+  all(group).forEach(btn => btn.setAttribute('aria-pressed',String(btn.dataset[attr]===choice)));
+}
+function preview(offset) {
+  current=(current+offset+visible.length)%visible.length;
+  const car=visible[current], title=car.querySelector('strong').textContent;
+  $('#title .number').textContent=car.dataset.id;
+  $('#title .name').textContent=title;
+  $('.counter').textContent=String(current+1).padStart(2,'0')+' / '+visible.length;
+  large.alt=title+' · '+labels[angle];
+  large.src=imagePath(car);
+  $('.full').href=imagePath(car);
+}
+function setAngle(next) {
+  if(next===angle)return;
+  angle=next;
+  press('[data-angle]','angle',angle);
+  if(dialog.open)preview(0);
+  for(const car of visible)car.querySelector('img').src=imagePath(car);
+}
+function filter(next) {
+  press('[data-group]','group',next);
+  visible=cars.filter(car=>{
+    car.hidden=next!=='all' && car.dataset.series!==next;
+    if(!car.hidden)car.querySelector('img').src=imagePath(car);
+    return !car.hidden;
+  });
+  window.scrollTo(0,Math.min(window.scrollY,$('header').offsetHeight));
+}
+for(const button of all('[data-angle]'))button.onclick=()=>setAngle(button.dataset.angle);
+for(const button of all('[data-group]'))button.onclick=()=>filter(button.dataset.group);
+for(const car of cars)car.onclick=()=>{
+  current=visible.indexOf(car);
+  preview(0);
+  dialog.showModal();
+  document.documentElement.classList.add('open');
+};
+$('.prev').onclick=()=>preview(-1);
+$('.next').onclick=()=>preview(1);
+$('.close').onclick=()=>dialog.close();
+dialog.onclose=()=>{
+  document.documentElement.classList.remove('open');
+  touch=null;
+  visible[current].focus({preventScroll:true});
+  const item=visible[current].getBoundingClientRect();
+  if(item.top<$('nav').offsetHeight || item.bottom>innerHeight)
+    visible[current].scrollIntoView({block:'center'});
+};
+dialog.onclick=ev=>{
+  if(ev.target!==dialog)return;
+  const box=dialog.getBoundingClientRect();
+  if(ev.clientX<box.left||ev.clientX>box.right||ev.clientY<box.top||ev.clientY>box.bottom)dialog.close();
+};
+document.addEventListener('keydown',ev=>{
+  if(ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey)return;
+  const key=ev.key;
+  if(dialog.open){
+    if(key==='ArrowLeft')preview(-1);
+    else if(key==='ArrowRight')preview(1);
+    else if(key==='ArrowUp'||key==='ArrowDown')setAngle(views[(views.indexOf(angle)+(key==='ArrowUp'?-1:1)+views.length)%views.length]);
+    else return;
+    ev.preventDefault();
+    return;
+  }
+  const pos=visible.indexOf(document.activeElement);
+  if(pos<0||!key.startsWith('Arrow'))return;
+  const cols=getComputedStyle($('.cars')).gridTemplateColumns.split(' ').length;
+  const move={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[key];
+  if(!move)return;
+  ev.preventDefault();
+  const target=visible[(pos+move+visible.length)%visible.length];
+  target.focus({preventScroll:true});
+  const box=target.getBoundingClientRect();
+  if(box.top<$('nav').offsetHeight||box.bottom>innerHeight)target.scrollIntoView({block:'center'});
+});
+large.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+large.addEventListener('touchcancel',()=>{touch=null},{passive:true});
+large.addEventListener('touchend',e=>{
+  if(!touch||e.touches.length)return;
+  const last=e.changedTouches[0], dx=last.clientX-touch.clientX, dy=last.clientY-touch.clientY;
+  touch=null;
+  if(Math.abs(dx)>46 && Math.abs(dx)>1.7*Math.abs(dy))preview(dx<0?1:-1);
+},{passive:true});
+</script>
+</body></html>

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Crumbdown — Escape from Cookie Mountain</title>
-<meta name="theme-color" content="#93043a">
+<meta name="theme-color" content="#23101d">
 <meta name="description" content="Drift around candy islands, solve puzzles and fit parts mid-race. Can your candy car outrun the cookie avalanche? Play the free desktop demo.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Crumbdown — Escape from Cookie Mountain">
@@ -22,48 +22,70 @@
 <link rel="icon" href="art/icon.png">
 <link rel="preload" href="art/Display.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="art/strawberry-sky.jpg" as="image">
-<link rel="stylesheet" href="cover.css?v=sky4">
-<script src="cover.js?v=d3dd7179d6ca" defer></script>
+<link rel="stylesheet" href="cover.css?v=strawberry">
+<script src="cover.js?v=strawberry" defer></script>
 </head>
 <body>
-<header>
- <nav aria-label="Main">
- <a class="brand" href="./index.html"><span class="flag" aria-hidden="true"></span>Crumbdown</a>
- <a href="garage/Crumbdown-Garage.html">Garage</a>
- <button data-open="guide">How to play</button>
- </nav>
-</header>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+ <defs>
+  <symbol id="wing" viewBox="0 0 54 36">
+   <path d="M52 10 1 2l6 6 43 6m-1 3L10 11l7 6 30 4m-1 3-25-3 8 5 17 2m0 3-11-1 9 4" fill="none" stroke="url(#metal)" stroke-width="1.7" stroke-linejoin="round"/>
+  </symbol>
+  <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff5cc"/><stop offset=".37" stop-color="#ffdf9e"/><stop offset=".6" stop-color="#c28c52"/><stop offset="1" stop-color="#ffe5a4"/></linearGradient>
+  <linearGradient id="fruit" x2=".8" y2="1"><stop stop-color="#ff9d9e"/><stop offset=".45" stop-color="#e92957"/><stop offset="1" stop-color="#8b1045"/></linearGradient>
+  <symbol id="crest" viewBox="0 0 144 60">
+   <use href="#wing" x="0" y="10" width="54" height="36"/><use href="#wing" x="0" y="10" width="54" height="36" transform="translate(144 0) scale(-1 1)"/>
+   <path fill="#341525" stroke="url(#metal)" stroke-width="2" d="M72 4Q80 11 97 11L94 32Q91 46 72 57 53 46 50 32L47 11Q63 11 72 4Z"/>
+   <path fill="url(#fruit)" stroke="url(#metal)" stroke-width="1.65" d="M72 47C67 46 53 32 57 23Q61 16 72 21 83 16 87 23C91 32 77 46 72 47Z"/>
+   <path fill="url(#metal)" d="M72 23Q68 26 62 24L68 21 61 15 70 18 72 10 75 18 84 15 77 21 82 24Q77 26 72 23Z"/>
+   <g fill="#ffe7aa"><ellipse cx="64" cy="29" rx="1.1" ry="1.8"/><ellipse cx="72" cy="30" rx="1.1" ry="1.8"/><ellipse cx="80" cy="29" rx="1.1" ry="1.8"/><ellipse cx="68" cy="36" rx="1.1" ry="1.8"/><ellipse cx="76" cy="36" rx="1.1" ry="1.8"/></g>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 9 7-9 7M2 12h15"/></symbol>
+  <symbol id="dl" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+  <symbol id="share-mark" viewBox="0 0 24 24"><path d="M12 14V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></symbol>
+  <symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.2"/><path d="M2 10q10-3 20 0M2 11q9 1 9 11m2 0q0-10 9-11"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-3-10-2v14c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2v14"/></symbol>
+  <symbol id="key-icon" viewBox="0 0 28 22"><rect x="1" y="3" width="26" height="16" rx="3"/><path d="M5 8h1m3 0h1m3 0h1m3 0h1m3 0h1M5 11h1m3 0h1m3 0h1m3 0h1m3 0h1M9 15h10"/></symbol>
+ </defs>
+</svg>
 <main>
  <div class="scene">
   <img class="hero" width="1672" height="941" fetchpriority="high" src="art/strawberry-sky.jpg" alt="Strawberry leaps over a wafer road as Mint Chip races past a floating candy castle and a cookie avalanche.">
+  <div class="veil"></div>
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header><nav aria-label="Main">
+    <a href="garage/Crumbdown-Garage.html?v=strawberry"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#wheel"/></svg> Garage</a>
+    <span class="rule"></span><svg class="badge" viewBox="0 0 144 60" aria-hidden="true"><use href="#crest"/></svg><span class="rule"></span>
+    <button data-open="guide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#book"/></svg> How to play</button>
+  </nav></header>
   <div class="pitch">
-   <h1><svg viewBox="0 0 680 176" role="img" aria-label="Crumbdown" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-     <linearGradient id="glaze" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#fffcd6"/><stop offset=".10" stop-color="#fff362"/><stop offset=".46" stop-color="#ffce07"/><stop offset=".89" stop-color="#ffdd19"/><stop offset="1" stop-color="#ff9717"/></linearGradient>
-     <text id="title" x="31" y="121" transform="skewX(-10)" font-family="Rally,Impact,sans-serif" font-size="150" letter-spacing="-2" textLength="635" lengthAdjust="spacingAndGlyphs">CRUMBDOWN</text>
-    </defs>
-    <g stroke-linejoin="round" transform="rotate(-4 340 88)">
-     <use href="#title" y="21" stroke-width="21" stroke="#88032d" fill="#88032d"/>
-     <use href="#title" y="16" stroke-width="23" stroke="#e21552" fill="#e21552"/>
-     <use href="#title" y="9" stroke-width="20" stroke="#45021c" fill="#45021c"/>
-     <use href="#title" stroke-width="16" stroke="#621b08" fill="#ff9016"/>
-     <use href="#title" y="-3" stroke-width="2" stroke="#ffefa6" fill="url(#glaze)"/>
-    </g>
-    <path d="M40 38Q43 63 66 64Q43 65 40 92Q38 66 15 64Q38 63 40 38M644 2Q645 17 659 20Q646 21 644 39Q642 22 628 20Q642 18 644 2" fill="#fffce0"/>
-   </svg></h1>
-   <p class="tagline">Outrun the cookie avalanche.</p>
-   <p class="story">Drift through candy islands. Solve puzzles to upgrade your car mid-race.</p>
+   <h1><img width="328" height="130" src="TemplateData/crumbdown.svg" alt="Crumbdown"></h1>
+   <p class="tagline">Escape from Cookie Mountain</p>
+   <div class="jewel" aria-hidden="true"><i></i></div>
    <div class="ctas">
-    <a id="play" class="button honey" href="race.html?v=d3dd7179d6ca"><span class="play" aria-hidden="true"></span>Play free</a>
-    <button id="copy" class="button honey" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.8 4.8 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a4.8 4.8 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>Copy game link</button>
-    <button class="button vanilla" data-open="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v12m-5-4 5 5 5-5M3 15v5h18v-5"/></svg>Download</button>
+    <a id="play" class="button honey" href="race.html?v=d3dd7179d6ca"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 21 12 5 21Z" fill="currentColor" stroke-width="1"/></svg>Play free</a>
+    <button class="button vanilla" data-open="download"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#dl"/></svg>Download</button>
    </div>
-   <p class="hint" aria-live="polite"><span id="desktop-note">Solo play · Desktop keyboard</span><span id="phone-note">Save the link to play on a computer.</span></p>
-   <input type="text" aria-label="Link to copy" id="fallback" hidden readonly>
+   <p class="story">Outrun the cookie avalanche. Solve checkpoint puzzles to upgrade your car mid-race.</p>
+   <p id="phone-note">Play with a keyboard on your computer.</p>
   </div>
+  <footer>
+   <span class="edition"><svg class="ic" viewBox="0 0 28 22"><use href="#key-icon"/></svg>Desktop <b>◆</b> Solo beta</span>
+   <div class="jewel" aria-hidden="true"><i></i></div>
+   <a href="Credits.txt">Credits</a>
+   <button id="copy" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#share-mark"/></svg>Share game</button>
+  </footer>
  </div>
 </main>
-<footer><span>Crumbdown <b>•</b> Solo beta</span><a href="Credits.txt">Credits</a></footer>
+<dialog id="share" aria-labelledby="share-title">
+ <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+ <svg class="badge" viewBox="0 0 144 60" aria-hidden="true"><use href="#crest"/></svg>
+ <h2 id="share-title">Share Crumbdown</h2>
+ <p>Send the link to a friend to play on a computer.</p>
+ <input type="text" aria-label="Game link" id="fallback" readonly>
+ <button class="button honey" type="button" id="copy-field">Copy link</button>
+ <p role="status" id="copied"></p>
+</dialog>
 <dialog id="guide" aria-labelledby="guide-title">
  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
  <h2 id="guide-title">How to play</h2>

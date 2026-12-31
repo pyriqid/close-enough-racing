@@ -1,8 +1,8 @@
 # Crumbdown — Escape from Cookie Mountain
 
-[Play in your desktop browser](https://pyriqid.github.io/close-enough-racing/?v=sky4) · [Download for Mac](https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.4/Crumbdown-Mac.zip) · [Beta 4 files](https://github.com/pyriqid/close-enough-racing/releases/tag/v0.1.0-beta.4)
+[Play in your desktop browser](https://pyriqid.github.io/close-enough-racing/?v=strawberry) · [Download for Mac](https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.4/Crumbdown-Mac.zip) · [Beta 4 files](https://github.com/pyriqid/close-enough-racing/releases/tag/v0.1.0-beta.4)
 
-[![Strawberry outruns the cookie avalanche](https://pyriqid.github.io/close-enough-racing/art/strawberry-sky.jpg)](https://pyriqid.github.io/close-enough-racing/?v=sky4)
+[![Strawberry outruns the cookie avalanche](https://pyriqid.github.io/close-enough-racing/art/strawberry-sky.jpg)](https://pyriqid.github.io/close-enough-racing/?v=strawberry)
 
 Outrun the avalanche across six stages. Choose from [16 candy cars](https://pyriqid.github.io/close-enough-racing/garage/Crumbdown-Garage.html), drift to fill your nitro and upgrade your ride by solving checkpoint puzzles.
 

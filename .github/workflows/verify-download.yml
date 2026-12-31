@@ -31,9 +31,13 @@ jobs:
           try {
             const page = await browser.newPage({ acceptDownloads: true });
             const { SITE, SHA256 } = process.env;
-            await page.goto(SITE + '/?v=d3dd7179d6ca', { waitUntil: 'domcontentloaded' });
+            await page.goto(SITE + '/?v=strawberry', { waitUntil: 'domcontentloaded' });
             assert.equal(await page.locator('#play').getAttribute('href'), 'race.html?v=d3dd7179d6ca');
             await page.locator('.hero').evaluate(img => img.decode());
+            await page.locator('h1 img').evaluate(img => img.decode());
+            await page.locator('[data-open="guide"]').click();
+            assert.ok(await page.locator('#guide').isVisible());
+            await page.keyboard.press('Escape');
             await page.locator('[data-open="download"]').click();
             const button = page.locator('#mac-download');
             const file = 'Crumbdown-Mac.zip';

@@ -31,6 +31,9 @@ jobs:
           echo "$SHA256  web.zip" | sha256sum --check -
           unzip -q web.zip -d site
           cp launcher/{index.html,cover.css,cover.js} site/
+          cp launcher/garage/{Crumbdown-Garage.html,garage-trim.css} site/garage/
+          test -s site/TemplateData/crumbdown.svg
+          grep -Fq 'garage-trim.css' site/garage/Crumbdown-Garage.html
           cp launcher/art/strawberry-sky.jpg site/art/
           cp launcher/art/strawberry-sky.jpg site/art/avalanche.jpg
           test -s site/index.html
