@@ -1,12 +1,10 @@
-name: Publish Close Enough
+name: Publish Crumbdown
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - '.github/workflows/publish.yml'
-      - 'launcher/**'
-      - 'checks/launcher.cjs'
 
 permissions:
   contents: read
@@ -25,41 +23,44 @@ jobs:
           persist-credentials: false
       - name: Retrieve and verify the compiled web player
         env:
-          URL: https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.3/Close-Enough-Web.zip
-          SHA256: 'ac0d414528a64eff4d194311a029162217997ec41896ab59a2df9d5679b263a9'
+          URL: https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.4/Crumbdown-Web.zip
+          SHA256: 'a3ff2116dbb4454880a9514647569f9fdce4863208b4aa2739d0ab815451914b'
         run: |
           curl --fail --location --retry 3 --silent --show-error "$URL" -o web.zip
           echo "$SHA256  web.zip" | sha256sum --check -
           unzip -q web.zip -d site
           test -s site/index.html
-          test -s site/player.js
-          test -s site/site.js
-          test -s site/style.css
-          test -s site/art/enough.svg
+          test -s site/race.html
+          test -s site/cover.js
+          test -s site/cover.css
+          test -s site/art/avalanche.jpg
+          test -s site/garage/Crumbdown-Garage.html
           test -s site/Credits.txt
+          test "$(cat site/sweet-sixteen.txt)" = "d3dd7179d6ca4633bf3794e3cd7071a6"
+          node --check site/cover.js
+          grep -Fq 'href="race.html?v=d3dd7179d6ca"' site/index.html
+          grep -Fq 'Browser.data.unityweb?v=d3dd7179d6ca' site/race.html
+          grep -Fq 'https://pyriqid.github.io/close-enough-racing/art/avalanche.jpg' site/index.html
           test -s site/auth-callback.html
-          test -s site/Build/Player.loader.js
-          test -s site/Build/Player.wasm.unityweb
-          test -s site/Build/Player.data.unityweb
-          test -s site/Build/Player.framework.js.unityweb
+          test -s site/Build/Browser.loader.js
+          test -s site/Build/Browser.wasm.unityweb
+          test -s site/Build/Browser.data.unityweb
+          test -s site/Build/Browser.framework.js.unityweb
           test -s site/StreamingAssets/CloseEnough/SugarRun/landscape.sgs
           test -s site/StreamingAssets/CloseEnough/Intro.mp4
       - name: Verify the public Mac ZIP without credentials and stage a same-origin download
         env:
-          URL: https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.3/Close-Enough-Mac.zip
-          SHA256: '19fccc04e0f1d0852a84f2c7e39ae6f6c079d466f0480c08e155b36b953ebeed'
+          URL: https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.4/Crumbdown-Mac.zip
+          SHA256: 'aeea0c0c3cdeb2e2ad7c80510c45b5c7aa65a88aa3269e8b168e60dcc7cb7e38'
         run: |
           dest="site/downloads/${SHA256:0:12}"
           mkdir -p "$dest"
-          curl --fail --location --retry 3 --silent --show-error "$URL" -o "$dest/Close-Enough-Mac.zip"
-          echo "$SHA256  $dest/Close-Enough-Mac.zip" | sha256sum --check -
-          unzip -tq "$dest/Close-Enough-Mac.zip"
-          grep -Fq "/downloads/${SHA256:0:12}/Close-Enough-Mac.zip" launcher/index.html
-          grep -Fq "$URL" launcher/index.html
-      - name: Check the launcher before publishing
-        run: |
-          cp launcher/{index.html,site.js,player.js,style.css} site/
-          node checks/launcher.cjs site
+          curl --fail --location --retry 3 --silent --show-error "$URL" -o "$dest/Crumbdown-Mac.zip"
+          echo "$SHA256  $dest/Crumbdown-Mac.zip" | sha256sum --check -
+          unzip -tq "$dest/Crumbdown-Mac.zip"
+          grep -Fq "downloads/${SHA256:0:12}/Crumbdown-Mac.zip" site/index.html
+          grep -Fq "$URL" site/index.html
+          (cd "$dest" && sha256sum --check Crumbdown-Mac.zip.sha256)
           test "$(du -sb site | cut -f1)" -lt 1000000000
       - uses: actions/upload-pages-artifact@v4
         with:

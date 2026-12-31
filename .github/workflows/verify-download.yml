@@ -2,7 +2,7 @@ name: Verify public Mac download
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ['Publish Close Enough']
+    workflows: ['Publish Crumbdown']
     branches: [main]
     types: [completed]
 
@@ -12,16 +12,16 @@ jobs:
   mac:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Verify the live game engine against the release
         run: |
-          curl -fsSL --retry 3 'https://pyriqid.github.io/close-enough-racing/Build/Player.wasm.unityweb?v=flow1' -o player.gz
-          echo '24069899b940b166acb13f9686de4a28040a892f72a36de507ba3cf4fc737090  player.gz' | sha256sum --check -
+          curl -fsSL --retry 3 'https://pyriqid.github.io/close-enough-racing/Build/Browser.wasm.unityweb?v=d3dd7179d6ca' -o player.gz
+          echo '31e9bcc99d99c66dd64b5f0be1cd0ead84bd7670677ced997fb3ab33a76d14ba  player.gz' | sha256sum --check -
       - name: Download the app via the public website with no account
         env:
           SITE: https://pyriqid.github.io/close-enough-racing
-          SHA256: '19fccc04e0f1d0852a84f2c7e39ae6f6c079d466f0480c08e155b36b953ebeed'
+          SHA256: 'aeea0c0c3cdeb2e2ad7c80510c45b5c7aa65a88aa3269e8b168e60dcc7cb7e38'
         run: |
           npm install --ignore-scripts --no-fund --no-audit --no-save playwright-core@1.58.2
           node --input-type=module <<'JS'
@@ -31,17 +31,20 @@ jobs:
           try {
             const page = await browser.newPage({ acceptDownloads: true });
             const { SITE, SHA256 } = process.env;
-            await page.goto(SITE + '/?v=beta3-flow1', { waitUntil: 'domcontentloaded' });
+            await page.goto(SITE + '/?v=d3dd7179d6ca', { waitUntil: 'domcontentloaded' });
+            assert.equal(await page.locator('#play').getAttribute('href'), 'race.html?v=d3dd7179d6ca');
+            await page.locator('.hero').evaluate(img => img.decode());
+            await page.locator('[data-open="download"]').click();
             const button = page.locator('#mac-download');
-            const file = 'Close-Enough-Mac.zip';
+            const file = 'Crumbdown-Mac.zip';
             const expected = SITE + '/downloads/' + SHA256.slice(0, 12) + '/' + file;
-            assert.equal(await button.getAttribute('href'), expected);
+            assert.equal(new URL(await button.getAttribute('href'), page.url()).href, expected);
             const fallback = page.locator('#mac-alternate');
             assert.ok(await fallback.isVisible());
             assert.equal(await fallback.getAttribute('href'),
-              'https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.3/' + file);
+              'https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.4/' + file);
             const [download] = await Promise.all([
-              page.waitForEvent('download', {timeout: 90000}),
+              page.waitForEvent('download', {timeout: 150000}),
               button.click()
             ]);
             assert.equal(download.url(), expected);
