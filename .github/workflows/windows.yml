@@ -1,0 +1,71 @@
+name: Windows portable edition
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'windows/**'
+      - '.github/workflows/windows.yml'
+
+permissions:
+  contents: write
+concurrency:
+  group: beta4-windows
+  cancel-in-progress: false
+jobs:
+  windows:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and unpack the paired Unity build
+        run: |
+          curl.exe -fsSL --retry 3 "https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.4/Crumbdown-Web.zip" -o game.zip
+          if ((Get-FileHash game.zip).Hash -ne "a3ff2116dbb4454880a9514647569f9fdce4863208b4aa2739d0ab815451914b") { throw 'Unity release mismatch' }
+          Expand-Archive game.zip site
+          Copy-Item info/* site -Force
+          if ((Get-Content site/sweet-sixteen.txt).Trim() -ne "d3dd7179d6ca4633bf3794e3cd7071a6") { throw 'Wrong build' }
+      - name: Compile the Windows launcher and package the game
+        run: |
+          ./windows/build.ps1 -Site ./site -OutDir ./dist
+          Expand-Archive dist/Crumbdown-Windows.zip "Windows Test"
+      - name: Test the extracted ZIP offline in Edge on Windows
+        run: |
+          npm install --no-save --ignore-scripts --no-fund --no-audit playwright-core@1.58.2
+          if ($LASTEXITCODE) { throw 'Browser test setup failed' }
+          node windows/test.mjs
+          if ($LASTEXITCODE) { throw 'Windows player test failed' }
+      - name: Check normal startup opens a dedicated Edge game profile
+        run: |
+          $app = Start-Process -FilePath (Resolve-Path 'Windows Test/Crumbdown/Crumbdown.exe').Path -PassThru
+          try {
+            $edgeStarted = $false
+            for ($i=0; $i -lt 35; $i++) {
+              Start-Sleep -Seconds 1
+              if ($app.HasExited) { throw 'App quit during startup' }
+              $edge = Get-CimInstance Win32_Process -Filter "name='msedge.exe'" | Where-Object { $_.CommandLine -like '*--app=http://127.0.0.1:43865/race.html*' }
+              if ($edge) { $edgeStarted = $true; break }
+            }
+            if (!$edgeStarted) { throw 'No dedicated Edge app' }
+            if ((Invoke-WebRequest "http://127.0.0.1:43865/race.html").StatusCode -ne 200) { throw 'Game server unavailable' }
+            Write-Host 'Normal Crumbdown.exe launch passed.'
+          } finally {
+            if (!$app.HasExited) { taskkill /F /T /PID $app.Id | Out-Null }
+          }
+      - name: Attach new, verified files only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload v0.1.0-beta.4 dist/Crumbdown-Windows.zip dist/Crumbdown-Windows.zip.sha256
+          if ($LASTEXITCODE) { throw 'Could not add files to release' }
+      - name: Test the public download without an account
+        run: |
+          curl.exe -fsSL --retry 3 --retry-all-errors "https://github.com/pyriqid/close-enough-racing/releases/download/v0.1.0-beta.4/Crumbdown-Windows.zip" -o public.zip
+          if ((Get-FileHash public.zip).Hash -ne (Get-FileHash dist/Crumbdown-Windows.zip).Hash) { throw 'Downloaded bytes differ' }
+          Write-Host 'Public SHA-256 verified.'
