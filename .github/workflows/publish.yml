@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/publish.yml'
+      - 'launcher/**'
 
 permissions:
   contents: read
@@ -29,18 +30,21 @@ jobs:
           curl --fail --location --retry 3 --silent --show-error "$URL" -o web.zip
           echo "$SHA256  web.zip" | sha256sum --check -
           unzip -q web.zip -d site
+          cp launcher/{index.html,cover.css,cover.js} site/
+          cp launcher/art/strawberry-sky.jpg site/art/
+          cp launcher/art/strawberry-sky.jpg site/art/avalanche.jpg
           test -s site/index.html
           test -s site/race.html
           test -s site/cover.js
           test -s site/cover.css
-          test -s site/art/avalanche.jpg
+          test -s site/art/strawberry-sky.jpg
           test -s site/garage/Crumbdown-Garage.html
           test -s site/Credits.txt
           test "$(cat site/sweet-sixteen.txt)" = "d3dd7179d6ca4633bf3794e3cd7071a6"
           node --check site/cover.js
           grep -Fq 'href="race.html?v=d3dd7179d6ca"' site/index.html
           grep -Fq 'Browser.data.unityweb?v=d3dd7179d6ca' site/race.html
-          grep -Fq 'https://pyriqid.github.io/close-enough-racing/art/avalanche.jpg' site/index.html
+          grep -Fq 'https://pyriqid.github.io/close-enough-racing/art/strawberry-sky.jpg' site/index.html
           test -s site/auth-callback.html
           test -s site/Build/Browser.loader.js
           test -s site/Build/Browser.wasm.unityweb
